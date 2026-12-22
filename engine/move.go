@@ -1,11 +1,7 @@
 package engine
 
-// https://www.chessprogramming.org/Killer_Heuristic
-var killerMoves [2][64]EncodedMove
-
-// https://www.chessprogramming.org/History_Heuristic
-// https://www.chessprogramming.org/Relative_History_Heuristic
-var historyMoves [12][64]int
+// Killer and history tables used to be package globals here; they now live in
+// searchHeuristics (search.go) so each search has its own fresh copy.
 
 type Move struct {
 	Source         uint8
@@ -37,7 +33,7 @@ func (move Move) encodeMove() EncodedMove {
 	return encoded
 }
 
-func (move *EncodedMove) ScoreMove(bs *BoardState, ply *int) int {
+func (move *EncodedMove) ScoreMove(bs *BoardState, ply *int, h *searchHeuristics) int {
 	if move.isCapture() {
 		var attacker uint8 = move.getPiece()
 		var target uint8 = Pawn
@@ -70,12 +66,12 @@ func (move *EncodedMove) ScoreMove(bs *BoardState, ply *int) int {
 	} else { // Non capture move
 
 		switch *move {
-		case killerMoves[0][*ply]:
+		case h.killerMoves[0][*ply]:
 			return 9000
-		case killerMoves[1][*ply]:
+		case h.killerMoves[1][*ply]:
 			return 8000
 		default:
-			return historyMoves[move.getPiece()][move.getTargetSquare()]
+			return h.historyMoves[move.getPiece()][move.getTargetSquare()]
 
 		}
 	}

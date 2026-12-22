@@ -25,3 +25,7 @@ lichess-bot/
 
 # executable
 popebot/popebot
+
+# Vercel / local secrets
+.vercel
+.env*
