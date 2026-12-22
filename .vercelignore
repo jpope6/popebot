@@ -1,0 +1,12 @@
+# Only the Go module (go.mod, engine/, moveapi/, api/) is needed to build the function.
+perft_data/
+popebot.png
+popebot/popebot
+lichess-bot/
+internal/
+cmd/
+*_test.go
+
+# Local-only credentials and CLI metadata
+.env*
+.vercel/
